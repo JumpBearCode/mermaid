@@ -1,0 +1,61 @@
+graph TD
+
+    %% ===== Azure AI Foundry (Top) =====
+    subgraph AzureAIFoundry["Azure AI Foundry"]
+        AnthropicModel["Anthropic Model"]
+        OpenAIModel["OpenAI Model"]
+    end
+
+    %% ===== Agent Runtime (Center) =====
+    subgraph AgentRuntime["Agent Runtime"]
+        OpenCode["OpenCode"]
+        ClaudeCode["Claude Code"]
+        GitHubCopilot["GitHub Copilot"]
+        InHouse["In-house"]
+    end
+
+    %% ===== Skills (Left) =====
+    subgraph Skills["Skills"]
+        ADFPipeline["ADF Pipeline Skills"]
+        ADFLinkedService["ADF Linked Service Skills"]
+        SnowflakeSkills["Snowflake Skills"]
+    end
+
+    %% ===== MCP (Below Skills) =====
+    subgraph MCP["MCP"]
+        SnowflakeMCP["Snowflake MCP"]
+        ADFMCP["ADF MCP"]
+        KeywordMCP["Keyword MCP"]
+        BatchMCP["Batch MCP"]
+        EtcMCP["..."]
+    end
+
+    %% ===== Subagent (Right) =====
+    subgraph Subagent["Subagent"]
+        CodeReview["Code Review Subagent"]
+        IACAgent["IAC Agent"]
+        GitHubAgent["GitHub Agent"]
+        EtcAgent["..."]
+    end
+
+    %% ===== Connections =====
+    AzureAIFoundry --- AgentRuntime
+    AgentRuntime --- Skills
+    AgentRuntime --- Subagent
+    Skills -.- MCP
+    AgentRuntime --- MCP
+
+    %% ===== Styles =====
+    classDef azureBox fill:#4A90D9,stroke:#2C5F8A,color:#fff,rx:8,ry:8
+    classDef runtimeBox fill:#2ECC71,stroke:#1A9B52,color:#fff,rx:8,ry:8
+    classDef skillBox fill:#F39C12,stroke:#C77D0A,color:#fff,rx:8,ry:8
+    classDef mcpBox fill:#9B59B6,stroke:#7D3C98,color:#fff,rx:8,ry:8
+    classDef subagentBox fill:#E74C3C,stroke:#C0392B,color:#fff,rx:8,ry:8
+    classDef innerBox fill:#ffffff22,stroke:#fff,color:#fff,rx:4,ry:4
+
+    class AzureAIFoundry azureBox
+    class AgentRuntime runtimeBox
+    class Skills skillBox
+    class MCP mcpBox
+    class Subagent subagentBox
+    class AnthropicModel,OpenAIModel,OpenCode,ClaudeCode,GitHubCopilot,InHouse,ADFPipeline,ADFLinkedService,SnowflakeSkills,SnowflakeMCP,ADFMCP,KeywordMCP,BatchMCP,EtcMCP,CodeReview,IACAgent,GitHubAgent,EtcAgent innerBox
